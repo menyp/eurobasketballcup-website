@@ -1,0 +1,973 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Euro Youth Basketball Cup 2026 — Barcelona, Spain</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;1,700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --orange:#FF6200;--orange-dark:#cc4f00;--orange-glow:rgba(255,98,0,.22);
+  --navy:#080D1A;--mid:#0f172a;--card:rgba(255,255,255,.04);--card-b:rgba(255,255,255,.08);
+  --gold:#FFD166;--green:#25D366;--text:#e2e8f0;--muted:#94a3b8;
+  --r:14px;--rs:8px;--t:.35s ease;--mw:1200px
+}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',sans-serif;background:var(--navy);color:var(--text);overflow-x:hidden}
+h1,h2,h3,h4{font-family:'Barlow Condensed',sans-serif;font-weight:800;line-height:1.1}
+h1{font-size:clamp(2.8rem,7vw,5.5rem)}
+h2{font-size:clamp(2rem,4.5vw,3.5rem);text-transform:uppercase;letter-spacing:.02em}
+h3{font-size:1.5rem}
+p{line-height:1.7;color:var(--muted)}
+.wrap{max-width:var(--mw);margin:0 auto;padding:0 1.5rem}
+section{padding:6rem 0}
+.lbl{display:inline-block;font-size:.72rem;font-weight:600;letter-spacing:.15em;text-transform:uppercase;color:var(--orange);margin-bottom:.8rem}
+.ttl{margin-bottom:.8rem}.ttl span{color:var(--orange)}
+.sub{max-width:580px;margin-bottom:2.5rem}
+.btn{display:inline-flex;align-items:center;gap:.5rem;padding:.85rem 2rem;border-radius:var(--rs);font-weight:600;font-size:.88rem;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;transition:var(--t);cursor:pointer;border:none}
+.btn-p{background:var(--orange);color:#fff}
+.btn-p:hover{background:var(--orange-dark);transform:translateY(-2px);box-shadow:0 8px 28px var(--orange-glow)}
+.btn-g{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.35)}
+.btn-g:hover{border-color:#fff;background:rgba(255,255,255,.08)}
+.card{background:var(--card);border:1px solid var(--card-b);border-radius:var(--r);padding:2rem;transition:var(--t)}
+.card:hover{border-color:rgba(255,98,0,.3);transform:translateY(-4px);box-shadow:0 20px 50px rgba(0,0,0,.4),0 0 0 1px rgba(255,98,0,.08)}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .6s ease,transform .6s ease}
+.reveal.vis{opacity:1;transform:none}
+
+/* ── NAV ── */
+#nav{position:fixed;top:0;left:0;right:0;z-index:1000;display:flex;align-items:center;justify-content:space-between;padding:0 2rem;height:68px;background:rgba(8,13,26,.88);backdrop-filter:blur(18px);border-bottom:1px solid rgba(255,255,255,.06);transition:var(--t)}
+#nav.scrolled{background:rgba(8,13,26,.98)}
+.nav-logo{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:1.25rem;color:#fff;text-decoration:none;display:flex;align-items:center;gap:.6rem}
+.nl-icon{width:36px;height:36px;background:var(--orange);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:1.2rem}
+.nav-links{display:flex;align-items:center;gap:.15rem}
+.nav-links a{color:var(--muted);font-size:.74rem;font-weight:500;letter-spacing:.07em;text-transform:uppercase;text-decoration:none;padding:.4rem .6rem;border-radius:4px;transition:var(--t)}
+.nav-links a:hover{color:#fff;background:rgba(255,255,255,.06)}
+.nav-r{display:flex;align-items:center;gap:.8rem}
+.lang-btn{background:none;border:1px solid rgba(255,255,255,.14);color:var(--muted);padding:.28rem .65rem;border-radius:4px;font-size:.72rem;font-weight:600;letter-spacing:.08em;cursor:pointer;transition:var(--t)}
+.lang-btn:hover{border-color:var(--orange);color:var(--orange)}
+.ham{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:4px;background:none;border:none}
+.ham span{display:block;width:24px;height:2px;background:#fff;transition:var(--t);border-radius:2px}
+.mob-menu{display:none;position:fixed;inset:68px 0 0 0;background:rgba(8,13,26,.98);padding:2rem;z-index:999;flex-direction:column;gap:.4rem;backdrop-filter:blur(20px);overflow-y:auto}
+.mob-menu.open{display:flex}
+.mob-menu a{color:var(--text);font-size:1.05rem;font-weight:500;text-decoration:none;padding:.75rem 1rem;border-radius:8px;letter-spacing:.04em;text-transform:uppercase;border-bottom:1px solid rgba(255,255,255,.05)}
+.mob-menu a:hover{background:rgba(255,98,0,.1);color:var(--orange)}
+.mob-menu .btn-p{margin-top:1rem;text-align:center;justify-content:center}
+
+/* ── HERO ── */
+#hero{min-height:100vh;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;padding-top:68px}
+.hero-bg{position:absolute;inset:0;z-index:0;animation:hshift 10s ease-in-out infinite alternate}
+@keyframes hshift{
+  0%{background:linear-gradient(135deg,#080D1A 0%,#0f1a2e 50%,#1a0800 100%)}
+  50%{background:linear-gradient(155deg,#080D1A 0%,#1f0900 45%,#0a1525 100%)}
+  100%{background:linear-gradient(120deg,#060b16 0%,#0f172a 40%,#1a0500 100%)}
+}
+.hero-glow{position:absolute;inset:0;z-index:1;background:radial-gradient(ellipse 70% 60% at 50% 60%,rgba(255,98,0,.09) 0%,transparent 70%)}
+.hero-pts{position:absolute;inset:0;z-index:1;overflow:hidden}
+.hero-pts span{position:absolute;width:2px;height:2px;background:rgba(255,98,0,.7);border-radius:50%;animation:pfloat linear infinite}
+@keyframes pfloat{0%{transform:translateY(100vh) scale(0);opacity:0}10%{opacity:1}90%{opacity:.4}100%{transform:translateY(-5vh) scale(1.5);opacity:0}}
+.hero-c{position:relative;z-index:2;text-align:center;max-width:920px;padding:2rem 1.5rem}
+.hero-badge{display:inline-flex;align-items:center;gap:.5rem;background:rgba(255,98,0,.12);border:1px solid rgba(255,98,0,.3);color:var(--orange);padding:.38rem 1.1rem;border-radius:100px;font-size:.75rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;margin-bottom:1.4rem}
+.hero-h{color:#fff;margin-bottom:1.1rem;text-shadow:0 4px 40px rgba(0,0,0,.5)}
+.hero-h .acc{color:var(--orange)}
+.hero-s{font-size:1.1rem;color:rgba(255,255,255,.65);margin-bottom:2.5rem;font-weight:400}
+.hero-ctas{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;margin-bottom:3.5rem}
+.cd{display:flex;gap:1.5rem;justify-content:center;flex-wrap:wrap}
+.cd-block{text-align:center}
+.cd-num{font-family:'Barlow Condensed',sans-serif;font-size:3.5rem;font-weight:800;color:var(--orange);line-height:1;display:block;background:rgba(255,98,0,.1);border:1px solid rgba(255,98,0,.2);border-radius:10px;padding:.3rem 1rem;min-width:90px}
+.cd-lbl{font-size:.68rem;font-weight:600;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);margin-top:.35rem;display:block}
+.hero-scroll{position:absolute;bottom:1.8rem;left:50%;transform:translateX(-50%);z-index:2;display:flex;flex-direction:column;align-items:center;gap:.35rem;color:var(--muted);font-size:.65rem;letter-spacing:.1em;text-transform:uppercase;animation:sbounce 2s ease-in-out infinite}
+.hs-line{width:1px;height:38px;background:linear-gradient(to bottom,var(--orange),transparent)}
+@keyframes sbounce{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(8px)}}
+
+/* ── INFO STRIP ── */
+#info{padding:0}
+.info-inner{background:rgba(255,98,0,.07);border-top:1px solid rgba(255,98,0,.14);border-bottom:1px solid rgba(255,98,0,.14);padding:2.5rem 0}
+.info-grid{display:grid;grid-template-columns:repeat(3,1fr)}
+.info-item{display:flex;align-items:center;gap:1.2rem;padding:0 3rem;border-right:1px solid rgba(255,255,255,.06)}
+.info-item:last-child{border-right:none}
+.info-ico{font-size:2rem}
+.info-lbl{font-size:.68rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--orange);margin-bottom:.15rem}
+.info-val{font-family:'Barlow Condensed',sans-serif;font-size:1.35rem;font-weight:700;color:#fff}
+
+/* ── AUDIENCE ── */
+#audience{background:var(--mid)}
+.aud-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
+.aud-card{background:var(--card);border:1px solid var(--card-b);border-radius:var(--r);padding:2.5rem 2rem;transition:var(--t);position:relative;overflow:hidden}
+.aud-card::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,98,0,.06) 0%,transparent 55%);opacity:0;transition:var(--t)}
+.aud-card:hover{border-color:rgba(255,98,0,.4);transform:translateY(-6px);box-shadow:0 24px 60px rgba(0,0,0,.5),0 0 40px var(--orange-glow)}
+.aud-card:hover::before{opacity:1}
+.aud-ico{font-size:2.8rem;margin-bottom:1.2rem;display:block}
+.aud-t{font-family:'Barlow Condensed',sans-serif;font-size:1.6rem;font-weight:700;color:#fff;margin-bottom:.75rem}
+.aud-l{list-style:none;display:flex;flex-direction:column;gap:.55rem}
+.aud-l li{display:flex;align-items:flex-start;gap:.55rem;font-size:.88rem;color:var(--muted);line-height:1.5}
+.aud-l li::before{content:'▸';color:var(--orange);flex-shrink:0;margin-top:1px}
+
+/* ── STATS ── */
+#stats{background:var(--navy);padding:5rem 0}
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:rgba(255,255,255,.06);border-radius:var(--r);overflow:hidden}
+.stat-item{background:var(--navy);padding:3rem 2rem;text-align:center;transition:var(--t)}
+.stat-item:hover{background:rgba(255,98,0,.05)}
+.stat-num{font-family:'Barlow Condensed',sans-serif;font-size:4.5rem;font-weight:800;color:var(--orange);line-height:1;display:block}
+.stat-sfx{color:var(--orange)}
+.stat-lbl{font-size:.84rem;font-weight:500;color:var(--muted);margin-top:.4rem;letter-spacing:.04em}
+
+/* ── TOURNAMENT FORMAT ── */
+#tournament{background:var(--mid)}
+.fmt-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
+.fmt-card{background:var(--card);border:1px solid var(--card-b);border-radius:var(--r);padding:2rem}
+.fmt-t{font-family:'Barlow Condensed',sans-serif;font-size:1.2rem;font-weight:700;color:var(--orange);text-transform:uppercase;letter-spacing:.05em;margin-bottom:1.1rem;display:flex;align-items:center;gap:.5rem}
+.fmt-l{list-style:none;display:flex;flex-direction:column;gap:.65rem}
+.fmt-l li{font-size:.88rem;color:var(--muted);display:flex;align-items:flex-start;gap:.65rem;line-height:1.5}
+.dot{width:6px;height:6px;background:var(--orange);border-radius:50%;flex-shrink:0;margin-top:7px}
+.cat-grid{display:grid;grid-template-columns:1fr 1fr;gap:.45rem;margin-top:.8rem}
+.cat{background:rgba(255,98,0,.1);border:1px solid rgba(255,98,0,.2);color:var(--orange);font-size:.78rem;font-weight:700;padding:.38rem .7rem;border-radius:6px;text-align:center;font-family:'Barlow Condensed',sans-serif;letter-spacing:.06em}
+.award-l{display:flex;flex-direction:column;gap:.75rem}
+.award-i{display:flex;align-items:center;gap:.75rem;background:rgba(255,209,102,.06);border:1px solid rgba(255,209,102,.14);border-radius:8px;padding:.65rem 1rem}
+.award-ic{font-size:1.25rem}
+.award-tx{font-size:.86rem;color:var(--text);font-weight:500}
+
+/* ── COUNTRIES ── */
+#countries{background:var(--navy)}
+.nations-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:.7rem}
+.nc{background:var(--card);border:1px solid var(--card-b);border-radius:10px;padding:.7rem .95rem;display:flex;align-items:center;gap:.55rem;transition:var(--t)}
+.nc:hover{border-color:rgba(255,98,0,.38);background:rgba(255,98,0,.06);transform:scale(1.03)}
+.nc-flag{font-size:1.35rem}
+.nc-name{font-size:.8rem;font-weight:500;color:var(--text)}
+.nations-ct{text-align:center;margin-top:2rem;font-family:'Barlow Condensed',sans-serif;font-size:1.7rem;font-weight:700;color:var(--muted)}
+.nations-ct span{color:var(--orange)}
+
+/* ── REGISTRATION ── */
+#registration{background:var(--mid)}
+.reg-dead{background:rgba(255,98,0,.08);border:1px solid rgba(255,98,0,.2);border-radius:var(--r);padding:1.2rem 2rem;display:flex;align-items:center;gap:1rem;margin-bottom:2.5rem;flex-wrap:wrap}
+.rd-ic{font-size:1.5rem}
+.rd-tx{font-size:.88rem;color:var(--muted)}
+.rd-tx strong{color:var(--orange)}
+.price-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin-bottom:2.5rem}
+.pc{background:var(--card);border:1px solid var(--card-b);border-radius:var(--r);padding:2.5rem 2rem;position:relative;overflow:hidden}
+.pc.feat{border-color:rgba(255,98,0,.45)}
+.pc.feat::after{content:'MOST POPULAR';position:absolute;top:1.1rem;right:-3rem;background:var(--orange);color:#fff;font-size:.62rem;font-weight:700;letter-spacing:.1em;padding:.3rem 3.5rem;transform:rotate(35deg);display:block}
+.pc-t{font-family:'Barlow Condensed',sans-serif;font-size:1.1rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:.4rem}
+.pc-a{font-family:'Barlow Condensed',sans-serif;font-size:4rem;font-weight:800;color:#fff;line-height:1;margin-bottom:.2rem}
+.pc-a sup{font-size:1.8rem;color:var(--orange);vertical-align:top;margin-top:.4rem}
+.pc-p{font-size:.78rem;color:var(--muted);margin-bottom:1.4rem}
+.pc-l{list-style:none;display:flex;flex-direction:column;gap:.55rem;margin-bottom:1.8rem}
+.pc-l li{display:flex;align-items:flex-start;gap:.55rem;font-size:.86rem;color:var(--muted);line-height:1.5}
+.pc-l li .ck{color:#4ade80;flex-shrink:0}
+.extras-t{font-family:'Barlow Condensed',sans-serif;font-size:1.4rem;font-weight:700;color:#fff;margin-bottom:1.1rem}
+.extras-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:.7rem;margin-bottom:2.5rem}
+.ex-i{background:var(--card);border:1px solid var(--card-b);border-radius:10px;padding:.75rem 1rem;display:flex;align-items:center;justify-content:space-between;gap:.5rem}
+.ex-n{font-size:.83rem;color:var(--muted)}
+.ex-p{font-family:'Barlow Condensed',sans-serif;font-size:1.1rem;font-weight:700;color:var(--orange)}
+.dl-t{font-family:'Barlow Condensed',sans-serif;font-size:1.4rem;font-weight:700;color:#fff;margin-bottom:1.3rem}
+.tl{position:relative;display:flex;flex-direction:column;gap:0}
+.tl::before{content:'';position:absolute;left:105px;top:0;bottom:0;width:2px;background:rgba(255,255,255,.08)}
+.tl-i{display:flex;align-items:flex-start;gap:1.2rem;padding:.75rem 0;position:relative}
+.tl-d{font-family:'Barlow Condensed',sans-serif;font-size:.82rem;font-weight:700;color:var(--orange);width:105px;flex-shrink:0;padding-top:2px;text-align:right}
+.tl-dot{width:10px;height:10px;background:var(--orange);border-radius:50%;flex-shrink:0;margin-top:5px;position:relative;z-index:1;box-shadow:0 0 0 3px rgba(255,98,0,.2)}
+.tl-tx{font-size:.88rem;color:var(--muted);padding-top:1px}
+.reg-cta{text-align:center;margin-top:3rem}
+
+/* ── TOURISM ── */
+#tourism{background:var(--navy)}
+.tour-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem}
+.tour-card{background:var(--card);border:1px solid var(--card-b);border-radius:var(--r);padding:2rem 1.5rem;text-align:center;transition:var(--t)}
+.tour-card:hover{border-color:rgba(255,98,0,.32);transform:translateY(-4px)}
+.tour-ico{font-size:2.5rem;margin-bottom:.7rem;display:block}
+.tour-n{font-family:'Barlow Condensed',sans-serif;font-size:1.2rem;font-weight:700;color:#fff;margin-bottom:.45rem}
+.tour-d{font-size:.83rem;color:var(--muted);line-height:1.55}
+
+/* ── TESTIMONIALS ── */
+#testimonials{background:var(--mid);overflow:hidden}
+.ts-wrap{overflow:hidden;position:relative}
+.ts-wrap::before,.ts-wrap::after{content:'';position:absolute;top:0;bottom:0;width:100px;z-index:2;pointer-events:none}
+.ts-wrap::before{left:0;background:linear-gradient(to right,var(--mid),transparent)}
+.ts-wrap::after{right:0;background:linear-gradient(to left,var(--mid),transparent)}
+.ts-track{display:flex;gap:1.4rem;animation:scroll 70s linear infinite;width:max-content}
+.ts-track:hover{animation-play-state:paused}
+@keyframes scroll{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+.tc{background:var(--card);border:1px solid var(--card-b);border-left:3px solid var(--orange);border-radius:var(--r);padding:2rem;width:360px;flex-shrink:0}
+.tc-q{font-size:.88rem;color:var(--text);line-height:1.7;margin-bottom:1.1rem;font-style:italic}
+.tc-a{font-weight:600;font-size:.86rem;color:#fff}
+.tc-c{font-size:.78rem;color:var(--muted);margin-top:.18rem}
+
+/* ── GALLERY ── */
+#gallery{background:var(--navy)}
+.gal-vid{position:relative;border-radius:var(--r);overflow:hidden;background:#000;aspect-ratio:16/9;margin-bottom:1.5rem;cursor:pointer}
+.gal-overlay{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:linear-gradient(135deg,rgba(8,13,26,.82) 0%,rgba(26,5,0,.65) 100%);gap:.9rem;transition:var(--t)}
+.gal-overlay:hover{background:linear-gradient(135deg,rgba(8,13,26,.7) 0%,rgba(26,5,0,.5) 100%)}
+.play-btn{width:80px;height:80px;background:var(--orange);border-radius:50%;display:flex;align-items:center;justify-content:center;transition:var(--t)}
+.play-btn:hover{transform:scale(1.1);background:var(--orange-dark)}
+.play-tx{font-family:'Barlow Condensed',sans-serif;font-size:1.15rem;font-weight:700;color:rgba(255,255,255,.7);letter-spacing:.1em;text-transform:uppercase}
+.gal-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+.gal-i{border-radius:10px;overflow:hidden;aspect-ratio:4/3;position:relative;cursor:pointer}
+.gal-bg{width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:2.5rem;transition:transform .4s ease}
+.gal-i:hover .gal-bg{transform:scale(1.06)}
+.gal-i:nth-child(1) .gal-bg{background:linear-gradient(135deg,#1a0900,#3d1a00)}
+.gal-i:nth-child(2) .gal-bg{background:linear-gradient(135deg,#000f1a,#00213d)}
+.gal-i:nth-child(3) .gal-bg{background:linear-gradient(135deg,#1a0008,#3d0018)}
+.gal-i:nth-child(4) .gal-bg{background:linear-gradient(135deg,#091a00,#193d00)}
+.gal-i:nth-child(5) .gal-bg{background:linear-gradient(135deg,#10101a,#20204d)}
+.gal-i:nth-child(6) .gal-bg{background:linear-gradient(135deg,#1a1000,#3d2500)}
+.gal-ig{display:flex;justify-content:center;margin-top:1.8rem}
+
+/* ── PARTNERS ── */
+#partners{background:var(--mid);padding:4rem 0}
+.prt-t{text-align:center;font-size:.72rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-bottom:2.5rem}
+.prt-grid{display:flex;align-items:center;justify-content:center;gap:3rem;flex-wrap:wrap}
+.prt-logo{background:var(--card);border:1px solid var(--card-b);border-radius:10px;padding:1.4rem 2.8rem;font-family:'Barlow Condensed',sans-serif;font-size:1.05rem;font-weight:700;color:var(--muted);letter-spacing:.06em;text-transform:uppercase;transition:var(--t);text-align:center}
+.prt-logo:hover{border-color:rgba(255,98,0,.28);color:var(--text)}
+.prt-logo small{display:block;font-family:'Inter',sans-serif;font-size:.65rem;font-weight:400;letter-spacing:.02em;margin-top:.2rem;color:var(--muted)}
+
+/* ── CONTACT ── */
+#contact{background:var(--navy)}
+.ct-grid{display:grid;grid-template-columns:1fr 1.4fr;gap:4rem;align-items:start}
+.ct-info{display:flex;flex-direction:column;gap:1.4rem}
+.ct-i{display:flex;align-items:flex-start;gap:1rem}
+.ct-ico{font-size:1.2rem;background:rgba(255,98,0,.1);border:1px solid rgba(255,98,0,.2);border-radius:8px;width:42px;height:42px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.ct-lbl{font-size:.68rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--orange);margin-bottom:.15rem}
+.ct-v{font-size:.93rem;color:var(--text)}
+.ct-v a{color:var(--text);text-decoration:none}
+.ct-v a:hover{color:var(--orange)}
+.ct-form{background:var(--card);border:1px solid var(--card-b);border-radius:var(--r);padding:2.5rem}
+.fr{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1rem}
+.fg{display:flex;flex-direction:column;gap:.35rem;margin-bottom:1rem}
+.fg label{font-size:.74rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.fg input,.fg select,.fg textarea{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);border-radius:8px;padding:.7rem 1rem;color:var(--text);font-family:'Inter',sans-serif;font-size:.88rem;transition:var(--t);outline:none;width:100%}
+.fg input:focus,.fg select:focus,.fg textarea:focus{border-color:var(--orange);background:rgba(255,98,0,.04)}
+.fg textarea{resize:vertical;min-height:110px}
+.fg select option{background:var(--mid)}
+.form-note{font-size:.72rem;color:var(--muted);margin-top:.7rem;line-height:1.55}
+
+/* ── FOOTER ── */
+footer{background:#030710;border-top:1px solid rgba(255,255,255,.06);padding:4rem 0 2rem}
+.ft{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:3rem;margin-bottom:3rem}
+.fb p{font-size:.86rem;color:var(--muted);margin-top:.7rem;max-width:270px;line-height:1.65}
+.fc-t{font-family:'Barlow Condensed',sans-serif;font-size:.88rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:#fff;margin-bottom:.9rem}
+.fl{list-style:none;display:flex;flex-direction:column;gap:.45rem}
+.fl a{font-size:.83rem;color:var(--muted);text-decoration:none;transition:var(--t)}
+.fl a:hover{color:var(--orange)}
+.si{display:flex;gap:.55rem;margin-top:.9rem}
+.sic{width:36px;height:36px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);border-radius:8px;display:flex;align-items:center;justify-content:center;text-decoration:none;font-size:.95rem;transition:var(--t)}
+.sic:hover{background:rgba(255,98,0,.14);border-color:rgba(255,98,0,.28)}
+.fb2{border-top:1px solid rgba(255,255,255,.06);padding-top:2rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem}
+.fb2 p{font-size:.78rem;color:var(--muted)}
+.flg{display:flex;gap:1.4rem}
+.flg a{font-size:.78rem;color:var(--muted);text-decoration:none}
+.flg a:hover{color:var(--text)}
+
+/* ── WHATSAPP FAB ── */
+.wa-fab{position:fixed;bottom:2rem;right:2rem;z-index:900;display:flex;flex-direction:column;align-items:flex-end;gap:.55rem}
+.wa-tip{background:rgba(8,13,26,.94);border:1px solid rgba(255,255,255,.1);color:#fff;font-size:.8rem;padding:.45rem .95rem;border-radius:8px;white-space:nowrap;opacity:0;transform:translateX(8px);transition:var(--t);pointer-events:none}
+.wa-fab:hover .wa-tip{opacity:1;transform:translateX(0)}
+.wa-btn{width:60px;height:60px;background:var(--green);border-radius:50%;display:flex;align-items:center;justify-content:center;text-decoration:none;box-shadow:0 4px 20px rgba(37,211,102,.38);animation:wap 2.8s ease-in-out infinite;transition:transform var(--t)}
+.wa-btn:hover{transform:scale(1.1);animation:none;box-shadow:0 8px 32px rgba(37,211,102,.5)}
+@keyframes wap{0%,100%{box-shadow:0 4px 20px rgba(37,211,102,.38),0 0 0 0 rgba(37,211,102,.28)}55%{box-shadow:0 4px 20px rgba(37,211,102,.38),0 0 0 14px rgba(37,211,102,0)}}
+
+/* ── RESPONSIVE ── */
+@media(max-width:1024px){
+  .nav-links{display:none}.ham{display:flex}
+  .aud-grid,.fmt-grid{grid-template-columns:1fr}
+  .stats-grid{grid-template-columns:repeat(2,1fr)}
+  .ft{grid-template-columns:1fr 1fr}
+  .ct-grid{grid-template-columns:1fr}
+}
+@media(max-width:768px){
+  section{padding:4rem 0}
+  .info-grid{grid-template-columns:1fr;gap:1.5rem}
+  .info-item{border-right:none;padding:0}
+  .price-grid{grid-template-columns:1fr}
+  .tour-grid{grid-template-columns:1fr 1fr}
+  .gal-grid{grid-template-columns:1fr 1fr}
+  .prt-grid{gap:1.5rem}
+  .ft{grid-template-columns:1fr}
+  .fb2{flex-direction:column;text-align:center}
+  .cd-num{font-size:2.5rem;min-width:70px}
+  .fr{grid-template-columns:1fr}
+}
+@media(max-width:480px){
+  .tour-grid,.gal-grid{grid-template-columns:1fr}
+  .nations-grid{grid-template-columns:repeat(2,1fr)}
+  .hero-ctas{flex-direction:column;align-items:center}
+  h2{font-size:1.8rem}
+}
+</style>
+</head>
+<body>
+
+<!-- ── NAV ── -->
+<nav id="nav">
+  <a href="#hero" class="nav-logo">
+    <div class="nl-icon">🏀</div>
+    EURO YOUTH BASKETBALL CUP
+  </a>
+  <div class="nav-links">
+    <a href="#tournament">Tournament</a>
+    <a href="#countries">Nations</a>
+    <a href="#registration">Registration</a>
+    <a href="#tourism">Tourism</a>
+    <a href="#testimonials">Reviews</a>
+    <a href="#gallery">Gallery</a>
+    <a href="#partners">Partners</a>
+    <a href="#contact">Contact</a>
+    <a href="https://www.eurobasketballcup.com/wp-content/uploads/2022/07/EURO-YOUTH-BASKETBALL-CUP-ENGLISH-2023.pdf" target="_blank">Catalogue</a>
+  </div>
+  <div class="nav-r">
+    <button class="lang-btn">EN / ES</button>
+    <a href="#registration" class="btn btn-p" style="padding:.6rem 1.3rem;font-size:.78rem">Register Now</a>
+    <button class="ham" id="hamBtn" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+<div class="mob-menu" id="mobMenu">
+  <a href="#tournament" onclick="closeMob()">Tournament</a>
+  <a href="#countries" onclick="closeMob()">Nations</a>
+  <a href="#registration" onclick="closeMob()">Registration</a>
+  <a href="#tourism" onclick="closeMob()">Tourism</a>
+  <a href="#testimonials" onclick="closeMob()">Reviews</a>
+  <a href="#gallery" onclick="closeMob()">Gallery</a>
+  <a href="#partners" onclick="closeMob()">Partners</a>
+  <a href="#contact" onclick="closeMob()">Contact</a>
+  <a href="#registration" class="btn btn-p" onclick="closeMob()">Register Now</a>
+</div>
+
+<!-- ── HERO ── -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-pts" id="pts"></div>
+  <div class="hero-c">
+    <div class="hero-badge">🏆 &nbsp;June 19–21, 2026 &nbsp;·&nbsp; Barcelona, Spain</div>
+    <h1 class="hero-h">More than a tournament.<br><span class="acc">An unforgettable experience.</span></h1>
+    <p class="hero-s">Barcelona · Costa Brava · U12 – U18 Boys &amp; Girls &nbsp;|&nbsp; 25+ Nations Competing</p>
+    <div class="hero-ctas">
+      <a href="#registration" class="btn btn-p">🏀 Register Your Team</a>
+      <a href="#tournament" class="btn btn-g">Learn More</a>
+    </div>
+    <div class="cd">
+      <div class="cd-block"><span class="cd-num" id="cd-d">000</span><span class="cd-lbl">Days</span></div>
+      <div class="cd-block"><span class="cd-num" id="cd-h">00</span><span class="cd-lbl">Hours</span></div>
+      <div class="cd-block"><span class="cd-num" id="cd-m">00</span><span class="cd-lbl">Minutes</span></div>
+      <div class="cd-block"><span class="cd-num" id="cd-s">00</span><span class="cd-lbl">Seconds</span></div>
+    </div>
+  </div>
+  <div class="hero-scroll"><div class="hs-line"></div>scroll</div>
+</section>
+
+<!-- ── INFO STRIP ── -->
+<div id="info">
+  <div class="info-inner">
+    <div class="wrap">
+      <div class="info-grid">
+        <div class="info-item"><div class="info-ico">📅</div><div><div class="info-lbl">Tournament Dates</div><div class="info-val">June 19 – 21, 2026</div></div></div>
+        <div class="info-item"><div class="info-ico">📍</div><div><div class="info-lbl">Location</div><div class="info-val">Blanes, Costa Brava — Barcelona</div></div></div>
+        <div class="info-item"><div class="info-ico">🏅</div><div><div class="info-lbl">Categories</div><div class="info-val">U12 · U14 · U16 · U18 (Boys &amp; Girls)</div></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ── AUDIENCE ── -->
+<section id="audience">
+  <div class="wrap">
+    <div class="lbl reveal">Who is this event for?</div>
+    <h2 class="ttl reveal">This tournament is built <span>for you</span></h2>
+    <p class="sub reveal">Whether you're a coach chasing competitive games, a parent looking for an amazing family trip, or a club director building your brand — Euro Youth Basketball Cup delivers.</p>
+    <div class="aud-grid">
+      <div class="aud-card reveal">
+        <span class="aud-ico">📋</span>
+        <div class="aud-t">Coaches</div>
+        <ul class="aud-l">
+          <li>3–5 competitive matches per team</li>
+          <li>FIBA / FEB / FCB official rules</li>
+          <li>1–2 certified international referees per game</li>
+          <li>4 × 10-minute periods, stopped time</li>
+          <li>MVP &amp; Fair Play awards each category</li>
+          <li>25+ nations — elite international competition</li>
+        </ul>
+      </div>
+      <div class="aud-card reveal" style="transition-delay:.1s">
+        <span class="aud-ico">👨‍👩‍👧‍👦</span>
+        <div class="aud-t">Parents &amp; Families</div>
+        <ul class="aud-l">
+          <li>3-star hotel, full board included</li>
+          <li>Bus transfers to all matches</li>
+          <li>Barcelona &amp; Costa Brava at your doorstep</li>
+          <li>Optional Camp Nou, Water Park, city tours</li>
+          <li>Family &amp; Staff rate from 199€ per person</li>
+          <li>All ages welcome — unforgettable memories</li>
+        </ul>
+      </div>
+      <div class="aud-card reveal" style="transition-delay:.2s">
+        <span class="aud-ico">🏢</span>
+        <div class="aud-t">Club Directors</div>
+        <ul class="aud-l">
+          <li>Prestige branding — one of Europe's top youth events</li>
+          <li>25+ nations, maximum international exposure</li>
+          <li>Champions Cup, MVP &amp; Fair Play trophies</li>
+          <li>94% of clubs return year after year</li>
+          <li>Professional event management, zero hassle</li>
+          <li>Catalogue available for board presentations</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── STATS ── -->
+<section id="stats">
+  <div class="wrap">
+    <div class="stats-grid">
+      <div class="stat-item reveal">
+        <span class="stat-num" data-count="25" data-suffix="+">0</span>
+        <div class="stat-lbl">Nations Competing</div>
+      </div>
+      <div class="stat-item reveal" style="transition-delay:.1s">
+        <span class="stat-num" data-count="1200" data-suffix="+">0</span>
+        <div class="stat-lbl">Players per Edition</div>
+      </div>
+      <div class="stat-item reveal" style="transition-delay:.2s">
+        <span class="stat-num" data-count="94" data-suffix="%">0</span>
+        <div class="stat-lbl">Club Return Rate</div>
+      </div>
+      <div class="stat-item reveal" style="transition-delay:.3s">
+        <span class="stat-num" data-count="99" data-suffix="">0</span>
+        <div class="stat-lbl">Positive Reviews</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── TOURNAMENT FORMAT ── -->
+<section id="tournament">
+  <div class="wrap">
+    <div class="lbl reveal">Tournament Details</div>
+    <h2 class="ttl reveal">World-class <span>format</span></h2>
+    <p class="sub reveal">Blanes Sports Complex hosts 6 official courts, 3,500 spectator capacity, and everything your team needs for the ultimate competitive experience.</p>
+    <div class="fmt-grid">
+      <div class="fmt-card reveal">
+        <div class="fmt-t">📅 Format &amp; Schedule</div>
+        <ul class="fmt-l">
+          <li><span class="dot"></span>3 full days of basketball</li>
+          <li><span class="dot"></span>Arrival Friday June 19 by 11:00 AM</li>
+          <li><span class="dot"></span>Group stage: Friday &amp; Saturday</li>
+          <li><span class="dot"></span>Finals &amp; closing ceremony: Sunday June 21</li>
+          <li><span class="dot"></span>Departures: Monday June 22</li>
+          <li><span class="dot"></span>3–5 competitive matches per team</li>
+        </ul>
+        <div class="cat-grid" style="margin-top:1.2rem">
+          <div class="cat">U12 Boys</div><div class="cat">U12 Girls</div>
+          <div class="cat">U14 Boys</div><div class="cat">U14 Girls</div>
+          <div class="cat">U16 Boys</div><div class="cat">U16 Girls</div>
+          <div class="cat">U18 Boys</div><div class="cat">U18 Girls</div>
+        </div>
+      </div>
+      <div class="fmt-card reveal" style="transition-delay:.1s">
+        <div class="fmt-t">🏟️ Venue &amp; Facilities</div>
+        <ul class="fmt-l">
+          <li><span class="dot"></span>Blanes Sports Complex, Costa Brava</li>
+          <li><span class="dot"></span>6 official-size basketball courts</li>
+          <li><span class="dot"></span>2,400 m² indoor facility</li>
+          <li><span class="dot"></span>Capacity: 3,500 spectators</li>
+          <li><span class="dot"></span>New changing rooms &amp; restaurant</li>
+          <li><span class="dot"></span>Full equipment for large events</li>
+          <li><span class="dot"></span>Address: Carrer Mas Cuni 43, Blanes, Girona</li>
+        </ul>
+      </div>
+      <div class="fmt-card reveal" style="transition-delay:.2s">
+        <div class="fmt-t">📜 Rules &amp; Awards</div>
+        <ul class="fmt-l">
+          <li><span class="dot"></span>FIBA / FEB / FCB official rules</li>
+          <li><span class="dot"></span>4 × 10-minute periods (stopped time)</li>
+          <li><span class="dot"></span>1–2 certified referees per game</li>
+          <li><span class="dot"></span>2 timeouts per match (1 after half-time)</li>
+          <li><span class="dot"></span>Up to 2 age-waiver players allowed</li>
+        </ul>
+        <div class="award-l" style="margin-top:1.2rem">
+          <div class="award-i"><span class="award-ic">🏆</span><span class="award-tx">Champions Cup — Category Winners</span></div>
+          <div class="award-i"><span class="award-ic">⭐</span><span class="award-tx">MVP Award — Each Category</span></div>
+          <div class="award-i"><span class="award-ic">🤝</span><span class="award-tx">Fair Play Award — Each Category</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── COUNTRIES ── -->
+<section id="countries">
+  <div class="wrap">
+    <div style="text-align:center;margin-bottom:2.5rem">
+      <div class="lbl reveal">International Participation</div>
+      <h2 class="ttl reveal">25+ nations, <span>one court</span></h2>
+      <p class="sub reveal" style="margin:0 auto">From Europe to the Americas, the Euro Youth Basketball Cup brings together elite youth clubs from across the globe.</p>
+    </div>
+    <div class="nations-grid">
+      <div class="nc reveal"><span class="nc-flag">🇨🇭</span><span class="nc-name">Switzerland</span></div>
+      <div class="nc reveal" style="transition-delay:.03s"><span class="nc-flag">🇺🇸</span><span class="nc-name">United States</span></div>
+      <div class="nc reveal" style="transition-delay:.06s"><span class="nc-flag">🇳🇴</span><span class="nc-name">Norway</span></div>
+      <div class="nc reveal" style="transition-delay:.09s"><span class="nc-flag">🇸🇪</span><span class="nc-name">Sweden</span></div>
+      <div class="nc reveal" style="transition-delay:.12s"><span class="nc-flag">🇩🇰</span><span class="nc-name">Denmark</span></div>
+      <div class="nc reveal" style="transition-delay:.15s"><span class="nc-flag">🇪🇪</span><span class="nc-name">Estonia</span></div>
+      <div class="nc reveal" style="transition-delay:.18s"><span class="nc-flag">🇫🇷</span><span class="nc-name">France</span></div>
+      <div class="nc reveal" style="transition-delay:.21s"><span class="nc-flag">🇧🇪</span><span class="nc-name">Belgium</span></div>
+      <div class="nc reveal" style="transition-delay:.24s"><span class="nc-flag">🏴󠁧󠁢󠁥󠁮󠁧󠁿</span><span class="nc-name">England</span></div>
+      <div class="nc reveal" style="transition-delay:.27s"><span class="nc-flag">🇭🇺</span><span class="nc-name">Hungary</span></div>
+      <div class="nc reveal" style="transition-delay:.30s"><span class="nc-flag">🇮🇪</span><span class="nc-name">Ireland</span></div>
+      <div class="nc reveal" style="transition-delay:.33s"><span class="nc-flag">🇹🇷</span><span class="nc-name">Turkey</span></div>
+      <div class="nc reveal" style="transition-delay:.36s"><span class="nc-flag">🇮🇸</span><span class="nc-name">Iceland</span></div>
+      <div class="nc reveal" style="transition-delay:.39s"><span class="nc-flag">🇮🇹</span><span class="nc-name">Italy</span></div>
+      <div class="nc reveal" style="transition-delay:.42s"><span class="nc-flag">🏴󠁧󠁢󠁳󠁣󠁴󠁿</span><span class="nc-name">Scotland</span></div>
+      <div class="nc reveal" style="transition-delay:.45s"><span class="nc-flag">🇮🇱</span><span class="nc-name">Israel</span></div>
+      <div class="nc reveal" style="transition-delay:.48s"><span class="nc-flag">🇷🇺</span><span class="nc-name">Russia</span></div>
+      <div class="nc reveal" style="transition-delay:.51s"><span class="nc-flag">🇸🇦</span><span class="nc-name">Saudi Arabia</span></div>
+      <div class="nc reveal" style="transition-delay:.54s"><span class="nc-flag">🏴󠁧󠁢󠁷󠁬󠁳󠁿</span><span class="nc-name">Wales</span></div>
+      <div class="nc reveal" style="transition-delay:.57s"><span class="nc-flag">🇮🇩</span><span class="nc-name">Indonesia</span></div>
+      <div class="nc reveal" style="transition-delay:.60s"><span class="nc-flag">🇱🇹</span><span class="nc-name">Lithuania</span></div>
+      <div class="nc reveal" style="transition-delay:.63s"><span class="nc-flag">🇪🇸</span><span class="nc-name">Spain</span></div>
+      <div class="nc reveal" style="transition-delay:.66s"><span class="nc-flag">🇨🇦</span><span class="nc-name">Canada</span></div>
+      <div class="nc reveal" style="transition-delay:.69s"><span class="nc-flag">🇸🇰</span><span class="nc-name">Slovakia</span></div>
+      <div class="nc reveal" style="transition-delay:.72s"><span class="nc-flag">🇫🇮</span><span class="nc-name">Finland</span></div>
+    </div>
+    <div class="nations-ct reveal"><span>25+</span> nations competed in previous editions</div>
+  </div>
+</section>
+
+<!-- ── REGISTRATION ── -->
+<section id="registration">
+  <div class="wrap">
+    <div class="lbl reveal">Join the Tournament</div>
+    <h2 class="ttl reveal">Register <span>your team</span></h2>
+    <p class="sub reveal">All-inclusive packages. Professional organization. One of Europe's most prestigious youth basketball events awaits.</p>
+
+    <div class="reg-dead reveal">
+      <span class="rd-ic">⏰</span>
+      <div class="rd-tx">Registration deadline: <strong>May 1, 2026</strong> &nbsp;·&nbsp; Final payment due: <strong>May 20, 2026</strong> &nbsp;·&nbsp; Spots fill up fast — secure yours today.</div>
+    </div>
+
+    <div class="price-grid">
+      <div class="pc feat reveal">
+        <div class="pc-t">Player Package</div>
+        <div class="pc-a"><sup>€</sup>299</div>
+        <div class="pc-p">per player · full board · triple/quad rooms</div>
+        <ul class="pc-l">
+          <li><span class="ck">✓</span>3-night hotel accommodation (June 19–21)</li>
+          <li><span class="ck">✓</span>Full board (breakfast, lunch, dinner)</li>
+          <li><span class="ck">✓</span>Bus transfers to all matches</li>
+          <li><span class="ck">✓</span>3–5 competitive matches</li>
+          <li><span class="ck">✓</span>Certified referees — all games</li>
+          <li><span class="ck">✓</span>Tournament T-shirt &amp; sports bottle</li>
+          <li><span class="ck">✓</span>Trophies &amp; medals (1st place)</li>
+          <li><span class="ck">✓</span>MVP &amp; Fair Play awards</li>
+        </ul>
+        <a href="#contact" class="btn btn-p" style="width:100%;justify-content:center">Register Now →</a>
+      </div>
+      <div class="pc reveal" style="transition-delay:.1s">
+        <div class="pc-t">Family &amp; Staff Package</div>
+        <div class="pc-a"><sup>€</sup>199</div>
+        <div class="pc-p">per person · full board · twin rooms</div>
+        <ul class="pc-l">
+          <li><span class="ck">✓</span>3-night hotel accommodation (June 19–21)</li>
+          <li><span class="ck">✓</span>Full board included</li>
+          <li><span class="ck">✓</span>Twin room configuration</li>
+          <li><span class="ck">✓</span>Bus transfers to matches</li>
+          <li><span class="ck">✓</span>Access to all tournament sessions</li>
+          <li><span class="ck">✓</span>Earlier arrival / later departure available</li>
+        </ul>
+        <a href="#contact" class="btn btn-g" style="width:100%;justify-content:center">Enquire Now →</a>
+      </div>
+    </div>
+
+    <div class="extras-t reveal">Optional Add-ons</div>
+    <div class="extras-grid reveal">
+      <div class="ex-i"><span class="ex-n">Extra Night</span><span class="ex-p">59€<small style="font-size:.7rem;color:var(--muted)">/person</small></span></div>
+      <div class="ex-i"><span class="ex-n">Water Park</span><span class="ex-p">45€<small style="font-size:.7rem;color:var(--muted)">/person</small></span></div>
+      <div class="ex-i"><span class="ex-n">Airport Transfer (one way)</span><span class="ex-p">25€<small style="font-size:.7rem;color:var(--muted)">/person</small></span></div>
+      <div class="ex-i"><span class="ex-n">Airport Transfer (return)</span><span class="ex-p">45€<small style="font-size:.7rem;color:var(--muted)">/person</small></span></div>
+      <div class="ex-i"><span class="ex-n">Barcelona City Tour</span><span class="ex-p">25€<small style="font-size:.7rem;color:var(--muted)">/person</small></span></div>
+      <div class="ex-i"><span class="ex-n">Camp Nou Experience</span><span class="ex-p">35€<small style="font-size:.7rem;color:var(--muted)">/person</small></span></div>
+      <div class="ex-i"><span class="ex-n">Single Room Supplement</span><span class="ex-p">35€<small style="font-size:.7rem;color:var(--muted)">/night</small></span></div>
+      <div class="ex-i"><span class="ex-n">Twin Room Upgrade</span><span class="ex-p">10€<small style="font-size:.7rem;color:var(--muted)">/person/night</small></span></div>
+    </div>
+
+    <div class="dl-t reveal">Key Deadlines</div>
+    <div class="tl reveal">
+      <div class="tl-i"><div class="tl-d">May 1, 2026</div><div class="tl-dot"></div><div class="tl-tx">Registration closes — secure your spot early</div></div>
+      <div class="tl-i"><div class="tl-d">May 15, 2026</div><div class="tl-dot"></div><div class="tl-tx">Player roster submission deadline</div></div>
+      <div class="tl-i"><div class="tl-d">May 20, 2026</div><div class="tl-dot"></div><div class="tl-tx">Final payment (70%) &amp; rooming list due</div></div>
+      <div class="tl-i"><div class="tl-d">Jun 19, 2026</div><div class="tl-dot"></div><div class="tl-tx">Arrival day — group stage begins at 11:00 AM</div></div>
+      <div class="tl-i"><div class="tl-d">Jun 21, 2026</div><div class="tl-dot"></div><div class="tl-tx">Finals &amp; closing ceremony</div></div>
+      <div class="tl-i"><div class="tl-d">Jun 22, 2026</div><div class="tl-dot"></div><div class="tl-tx">Team departures</div></div>
+    </div>
+    <div class="reg-cta reveal">
+      <p style="margin-bottom:1rem;font-size:.85rem">30% deposit confirms registration · Remaining 70% due May 20, 2026</p>
+      <a href="#contact" class="btn btn-p" style="font-size:1rem;padding:1rem 3rem">🏀 Register Your Team Today</a>
+    </div>
+  </div>
+</section>
+
+<!-- ── TOURISM ── -->
+<section id="tourism">
+  <div class="wrap">
+    <div class="lbl reveal">Explore Barcelona &amp; Costa Brava</div>
+    <h2 class="ttl reveal">More than basketball — <span>a life experience</span></h2>
+    <p class="sub reveal">The tournament is set in one of the world's most beautiful destinations. Your team and families will create memories that last a lifetime.</p>
+    <div class="tour-grid">
+      <div class="tour-card reveal">
+        <span class="tour-ico">⚽</span>
+        <div class="tour-n">Camp Nou</div>
+        <p class="tour-d">Home of FC Barcelona — the world's most iconic football stadium. Museum &amp; experience available as optional add-on.</p>
+      </div>
+      <div class="tour-card reveal" style="transition-delay:.08s">
+        <span class="tour-ico">⛪</span>
+        <div class="tour-n">Sagrada Família</div>
+        <p class="tour-d">Gaudí's breathtaking basilica — a UNESCO World Heritage Site and the symbol of Barcelona's creative soul.</p>
+      </div>
+      <div class="tour-card reveal" style="transition-delay:.16s">
+        <span class="tour-ico">🌊</span>
+        <div class="tour-n">Las Ramblas</div>
+        <p class="tour-d">Barcelona's legendary boulevard, lined with cafés, markets, and street performers. The heart of the city.</p>
+      </div>
+      <div class="tour-card reveal" style="transition-delay:.24s">
+        <span class="tour-ico">🌳</span>
+        <div class="tour-n">Parc Güell</div>
+        <p class="tour-d">Gaudí's vibrant park with mosaic terraces and panoramic city views — a magical experience for all ages.</p>
+      </div>
+      <div class="tour-card reveal" style="transition-delay:.32s">
+        <span class="tour-ico">🏖️</span>
+        <div class="tour-n">Vila Olímpica</div>
+        <p class="tour-d">Born from the 1992 Olympics, this beachfront district offers world-class beaches and a buzzing atmosphere.</p>
+      </div>
+      <div class="tour-card reveal" style="transition-delay:.40s">
+        <span class="tour-ico">🏔️</span>
+        <div class="tour-n">Montjuïc</div>
+        <p class="tour-d">The Olympic mountain offers spectacular views, the historic castle, and the Estadi de Montjuïc.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── TESTIMONIALS ── -->
+<section id="testimonials">
+  <div class="wrap" style="margin-bottom:3rem">
+    <div class="lbl reveal">What coaches say</div>
+    <h2 class="ttl reveal">Trusted by clubs <span>worldwide</span></h2>
+  </div>
+  <div class="ts-wrap">
+    <div class="ts-track" id="tsTrack">
+      <!-- Cards injected by JS -->
+    </div>
+  </div>
+</section>
+
+<!-- ── GALLERY ── -->
+<section id="gallery">
+  <div class="wrap">
+    <div class="lbl reveal">Highlights</div>
+    <h2 class="ttl reveal">See the <span>atmosphere</span></h2>
+    <p class="sub reveal">Nothing captures the energy of Euro Youth Basketball Cup better than seeing it for yourself.</p>
+
+    <div class="gal-vid reveal">
+      <div class="gal-overlay" id="galOverlay">
+        <div class="play-btn">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="white"><path d="M8 5v14l11-7z"/></svg>
+        </div>
+        <div class="play-tx">Watch Tournament Highlights</div>
+        <p style="font-size:.8rem;color:rgba(255,255,255,.4);margin-top:.5rem">Replace src with your YouTube embed URL</p>
+      </div>
+      <iframe id="galIframe" src="" allowfullscreen title="Tournament Highlights"></iframe>
+    </div>
+
+    <div class="gal-grid">
+      <div class="gal-i reveal"><div class="gal-bg">🏀</div></div>
+      <div class="gal-i reveal" style="transition-delay:.08s"><div class="gal-bg">🏆</div></div>
+      <div class="gal-i reveal" style="transition-delay:.16s"><div class="gal-bg">⛹️</div></div>
+      <div class="gal-i reveal" style="transition-delay:.24s"><div class="gal-bg">🎉</div></div>
+      <div class="gal-i reveal" style="transition-delay:.32s"><div class="gal-bg">🤝</div></div>
+      <div class="gal-i reveal" style="transition-delay:.40s"><div class="gal-bg">🌍</div></div>
+    </div>
+
+    <div class="gal-ig reveal">
+      <a href="https://www.instagram.com/eurobasketcup/" target="_blank" class="btn btn-g">
+        📸 &nbsp;View More on Instagram @eurobasketcup
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ── PARTNERS ── -->
+<section id="partners">
+  <div class="wrap">
+    <div class="prt-t reveal">Our partners &amp; collaborators</div>
+    <div class="prt-grid">
+      <div class="prt-logo reveal">European Sport Events<small>Official Organizer</small></div>
+      <div class="prt-logo reveal" style="transition-delay:.1s">Costa Brava<small>Tourism Board</small></div>
+      <div class="prt-logo reveal" style="transition-delay:.2s">FIBA<small>Official Rules</small></div>
+      <div class="prt-logo reveal" style="transition-delay:.3s">FEB / FCB<small>Spanish Basketball Federation</small></div>
+    </div>
+  </div>
+</section>
+
+<!-- ── CONTACT ── -->
+<section id="contact">
+  <div class="wrap">
+    <div class="lbl reveal">Get in Touch</div>
+    <h2 class="ttl reveal">Ready to <span>join us?</span></h2>
+    <div class="ct-grid">
+      <div class="ct-info">
+        <div class="ct-i reveal">
+          <div class="ct-ico">📍</div>
+          <div><div class="ct-lbl">Address</div><div class="ct-v">Carrer Mas Cuni, 43<br>17300 Blanes, Girona, Spain</div></div>
+        </div>
+        <div class="ct-i reveal">
+          <div class="ct-ico">📞</div>
+          <div><div class="ct-lbl">Phone</div><div class="ct-v"><a href="tel:+34622652220">+34 622 652 220</a></div></div>
+        </div>
+        <div class="ct-i reveal">
+          <div class="ct-ico">✉️</div>
+          <div><div class="ct-lbl">Email</div><div class="ct-v"><a href="mailto:info@eurobasketballcup.com">info@eurobasketballcup.com</a></div></div>
+        </div>
+        <div class="ct-i reveal">
+          <div class="ct-ico">💬</div>
+          <div><div class="ct-lbl">WhatsApp</div><div class="ct-v"><a href="https://wa.me/34622652220">Chat with us directly</a></div></div>
+        </div>
+        <div class="ct-i reveal">
+          <div class="ct-ico">📄</div>
+          <div><div class="ct-lbl">Tournament Catalogue</div><div class="ct-v"><a href="https://www.eurobasketballcup.com/wp-content/uploads/2022/07/EURO-YOUTH-BASKETBALL-CUP-ENGLISH-2023.pdf" target="_blank">Download PDF →</a></div></div>
+        </div>
+        <div class="si reveal">
+          <a href="https://www.facebook.com" target="_blank" class="sic" title="Facebook">f</a>
+          <a href="https://twitter.com" target="_blank" class="sic" title="Twitter">𝕏</a>
+          <a href="https://www.instagram.com/eurobasketcup/" target="_blank" class="sic" title="Instagram">📸</a>
+          <a href="https://www.youtube.com" target="_blank" class="sic" title="YouTube">▶</a>
+          <a href="https://www.tiktok.com" target="_blank" class="sic" title="TikTok">♪</a>
+        </div>
+      </div>
+      <div class="ct-form reveal">
+        <h3 style="margin-bottom:1.5rem;font-size:1.3rem">Send us a message</h3>
+        <div class="fr">
+          <div class="fg"><label>First Name</label><input type="text" placeholder="John"></div>
+          <div class="fg"><label>Last Name</label><input type="text" placeholder="Smith"></div>
+        </div>
+        <div class="fg"><label>Email Address</label><input type="email" placeholder="coach@yourclub.com"></div>
+        <div class="fg"><label>Club / Organisation</label><input type="text" placeholder="Your Basketball Club"></div>
+        <div class="fg">
+          <label>Category of Interest</label>
+          <select>
+            <option value="">Select a category...</option>
+            <option>U12 Boys</option><option>U12 Girls</option>
+            <option>U14 Boys</option><option>U14 Girls</option>
+            <option>U16 Boys</option><option>U16 Girls</option>
+            <option>U18 Boys</option><option>U18 Girls</option>
+            <option>General Enquiry</option>
+          </select>
+        </div>
+        <div class="fg"><label>Message</label><textarea placeholder="Tell us about your team, or ask any questions..."></textarea></div>
+        <button class="btn btn-p" style="width:100%;justify-content:center;font-size:.95rem;padding:.9rem">Send Message →</button>
+        <p class="form-note">🔒 Your information is protected and will never be shared. We typically respond within 24 hours.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <div class="wrap">
+    <div class="ft">
+      <div class="fb">
+        <a href="#hero" class="nav-logo" style="font-size:1.1rem">
+          <div class="nl-icon" style="width:32px;height:32px;font-size:1rem">🏀</div>
+          EURO YOUTH BASKETBALL CUP
+        </a>
+        <p>One of Europe's most prestigious youth basketball tournaments — bringing together elite clubs from 25+ nations in the heart of Barcelona.</p>
+        <div class="si">
+          <a href="https://www.facebook.com" target="_blank" class="sic">f</a>
+          <a href="https://twitter.com" target="_blank" class="sic">𝕏</a>
+          <a href="https://www.instagram.com/eurobasketcup/" target="_blank" class="sic">📸</a>
+          <a href="https://www.youtube.com" target="_blank" class="sic">▶</a>
+          <a href="https://www.tiktok.com" target="_blank" class="sic">♪</a>
+        </div>
+      </div>
+      <div>
+        <div class="fc-t">Tournament</div>
+        <ul class="fl">
+          <li><a href="#tournament">Format &amp; Rules</a></li>
+          <li><a href="#tournament">Venue</a></li>
+          <li><a href="#countries">Participating Nations</a></li>
+          <li><a href="#testimonials">Reviews</a></li>
+          <li><a href="https://www.eurobasketballcup.com/results/" target="_blank">Past Results</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="fc-t">Registration</div>
+        <ul class="fl">
+          <li><a href="#registration">Pricing</a></li>
+          <li><a href="#registration">What's Included</a></li>
+          <li><a href="#registration">Optional Extras</a></li>
+          <li><a href="#registration">Key Deadlines</a></li>
+          <li><a href="https://www.eurobasketballcup.com/wp-content/uploads/2022/07/EURO-YOUTH-BASKETBALL-CUP-ENGLISH-2023.pdf" target="_blank">Catalogue PDF</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="fc-t">Visit Us</div>
+        <ul class="fl">
+          <li><a href="#tourism">Barcelona</a></li>
+          <li><a href="#tourism">Costa Brava</a></li>
+          <li><a href="https://www.eurobasketballcup.com/accomodation/" target="_blank">Accommodation</a></li>
+          <li><a href="#gallery">Gallery</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="fb2">
+      <p>© 2026 Euro Youth Basketball Cup · Organised by European Sport Events · Blanes, Girona, Spain</p>
+      <div class="flg">
+        <a href="https://www.eurobasketballcup.com/legal-terms/" target="_blank">Legal Terms</a>
+        <a href="https://www.eurobasketballcup.com/privacy-policy/" target="_blank">Privacy Policy</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- ── WHATSAPP FAB ── -->
+<div class="wa-fab">
+  <div class="wa-tip">Got questions? Chat with us 💬</div>
+  <a href="https://wa.me/34622652220" target="_blank" class="wa-btn" aria-label="WhatsApp">
+    <svg width="28" height="28" viewBox="0 0 24 24" fill="white">
+      <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+    </svg>
+  </a>
+</div>
+
+<script>
+(function(){
+  'use strict';
+
+  // ── Particles ──
+  var pts = document.getElementById('pts');
+  for(var i=0;i<22;i++){
+    var s=document.createElement('span');
+    s.style.left=Math.random()*100+'%';
+    s.style.animationDuration=(8+Math.random()*14)+'s';
+    s.style.animationDelay=(Math.random()*12)+'s';
+    s.style.width=s.style.height=(1+Math.random()*2.5)+'px';
+    s.style.opacity=Math.random()*.8+.2;
+    pts.appendChild(s);
+  }
+
+  // ── Nav scroll ──
+  var nav=document.getElementById('nav');
+  window.addEventListener('scroll',function(){
+    nav.classList.toggle('scrolled',window.scrollY>80);
+  });
+
+  // ── Hamburger ──
+  var hamBtn=document.getElementById('hamBtn');
+  var mobMenu=document.getElementById('mobMenu');
+  hamBtn.addEventListener('click',function(){
+    mobMenu.classList.toggle('open');
+  });
+  window.closeMob=function(){mobMenu.classList.remove('open');};
+
+  // ── Countdown ──
+  var target=new Date('2026-06-19T11:00:00');
+  function pad(n){return String(n).padStart(2,'0');}
+  function tick(){
+    var now=Date.now();
+    var diff=target-now;
+    if(diff<=0){
+      document.getElementById('cd-d').textContent='000';
+      document.getElementById('cd-h').textContent='00';
+      document.getElementById('cd-m').textContent='00';
+      document.getElementById('cd-s').textContent='00';
+      return;
+    }
+    var days=Math.floor(diff/864e5);
+    var hours=Math.floor((diff%864e5)/36e5);
+    var mins=Math.floor((diff%36e5)/6e4);
+    var secs=Math.floor((diff%6e4)/1e3);
+    document.getElementById('cd-d').textContent=String(days).padStart(3,'0');
+    document.getElementById('cd-h').textContent=pad(hours);
+    document.getElementById('cd-m').textContent=pad(mins);
+    document.getElementById('cd-s').textContent=pad(secs);
+  }
+  tick();
+  setInterval(tick,1000);
+
+  // ── Scroll Reveal ──
+  var reveals=document.querySelectorAll('.reveal');
+  var ro=new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting){e.target.classList.add('vis');ro.unobserve(e.target);}
+    });
+  },{threshold:0.1,rootMargin:'0px 0px -40px 0px'});
+  reveals.forEach(function(el){ro.observe(el);});
+
+  // ── Animated Counters ──
+  var counted=new Set();
+  function animateCount(el){
+    if(counted.has(el))return;
+    counted.add(el);
+    var target=parseInt(el.dataset.count);
+    var suffix=el.dataset.suffix||'';
+    var duration=1800;
+    var start=Date.now();
+    function step(){
+      var elapsed=Date.now()-start;
+      var progress=Math.min(elapsed/duration,1);
+      var eased=1-Math.pow(1-progress,3);
+      var val=Math.round(eased*target);
+      el.textContent=val+suffix;
+      if(progress<1)requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+  var co=new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting)animateCount(e.target);
+    });
+  },{threshold:0.5});
+  document.querySelectorAll('[data-count]').forEach(function(el){co.observe(el);});
+
+  // ── Testimonials ──
+  var testimonials=[
+    {q:'The level of professionalism and attention to detail was exceptional.',a:'Trevor Moore',c:'Limerick Lions Basketball Club 🇮🇪'},
+    {q:'Our team had a great time, we enjoyed the games and great atmosphere.',a:'Kis Péter',c:'BEAC Farkasret 🇭🇺'},
+    {q:'Thank you for such a great tournament. When our team had a problem you always found a quick solution.',a:'Viljo Sinikas',c:'BC Raplamaa 🇪🇪'},
+    {q:'The standard was high which was great for our team.',a:'Keith Maguire',c:'Liffey Celtics 🇮🇪'},
+    {q:'Your organization was excellent, you not only advance youth basketball but are very friendly people.',a:'Amedee Mvudi Mwanga',c:'Royal Castors Braine 🇧🇪'},
+    {q:'An outstanding experience our players will cherish for life.',a:'Adriaan Leyte',c:'Netherlands U-15 National Team 🇳🇱'},
+    {q:'Very satisfied with European Sport Events\' professional work and services.',a:'Óscar Riera Álvarez',c:'RCD Espanyol 🇪🇸'},
+    {q:'Excellent service and attention. You provide the best sports events in the market.',a:'Pascal Werro',c:'Lausanne Basketball 🇨🇭'},
+    {q:'An excellent choice, very professional and knowledgeable in basketball.',a:'Miguel Ángel Fornies',c:'Joventut Badalona 🇪🇸'},
+    {q:'Everything was just perfect. Thank you very much!',a:'Joakim Samuelsson',c:'Hammarby Basket 🇸🇪'},
+    {q:'A true example of how to organize sport events with great customer service.',a:'Igor Cheremnyh',c:'Legion Basketball 🇷🇺'},
+    {q:'A fantastic and unique experience with excellent organization.',a:'Oren Muharer',c:'Emanuel Sheffer Academy 🇮🇱'},
+    {q:'Quality of service has been highly impressive in both tournaments.',a:'Anastasia Buiko',c:'Krasnoyarsk Basketball 🇷🇺'},
+    {q:'A great experience playing against first level European teams.',a:'Jacob Gino',c:'Israel U16 National Team 🇮🇱'}
+  ];
+  var track=document.getElementById('tsTrack');
+  // Duplicate for seamless loop
+  var all=testimonials.concat(testimonials);
+  all.forEach(function(t){
+    var div=document.createElement('div');
+    div.className='tc';
+    div.innerHTML='<p class="tc-q">"'+t.q+'"</p><div class="tc-a">'+t.a+'</div><div class="tc-c">'+t.c+'</div>';
+    track.appendChild(div);
+  });
+
+  // ── Gallery video placeholder ──
+  document.getElementById('galOverlay').addEventListener('click',function(){
+    // Replace the src below with your actual YouTube embed URL when ready
+    // e.g. https://www.youtube.com/embed/YOUR_VIDEO_ID?autoplay=1
+    var iframe=document.getElementById('galIframe');
+    iframe.src='about:blank';
+    this.innerHTML='<p style="color:rgba(255,255,255,.6);font-size:.9rem;text-align:center;padding:2rem">🎥 Add your YouTube embed URL to the <code style="color:var(--orange)">#galIframe</code> src attribute to enable video playback.</p>';
+  });
+
+})();
+</script>
+</body>
+</html>
